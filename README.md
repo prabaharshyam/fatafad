@@ -48,3 +48,7 @@ What it learns is saved in that browser. Sharing it between people needs a datab
 - Have native speakers check the example lines in `lib/templates.ts` and `lib/formats.ts`.
 
 Tests: `npm test`. Every example brand on the site is made up.
+
+## Design
+
+`DESIGN.md` holds the look and the reasons for it. The design skills in `.claude/skills` load by themselves in Claude Code. Each keeps its own licence.

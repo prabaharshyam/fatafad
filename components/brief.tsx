@@ -1,4 +1,5 @@
 "use client";
+import { Empty } from "@/components/empty";
 import { useState } from "react";
 import type { Step, Update } from "./workspace";
 import { LANGS, type Concept, type Copy, type Creative, type Lang, type Project } from "@/lib/types";
@@ -10,7 +11,7 @@ export function BriefView({ project, update, go }: { project: Project; update: U
   const [chosen, setChosen] = useState<string[]>([]);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
-  if (!brief) return <div className="page"><h2>Brief</h2><p className="lead">Pick some rival ads and we’ll work out what they share and what they miss.</p><button className="primary" onClick={() => go("Rival ads")}>Go to rival ads</button></div>;
+  if (!brief) return <Empty title="Image brief" text="Tick a few rival ads first. We’ll work out what they share, what they leave out and what your brand could say." note="Part of a brief for a made-up snack brand" rows={[["They all use", "A trial pack under ₹150"], ["Nobody says", "What to eat at 4 pm in the office"], ["Your idea", "The desk-drawer snack"], ["You can prove", "Roasted, 6 g protein a pack"]]}><button className="primary" onClick={() => go("Rival ads")}>Go to rival ads</button></Empty>;
 
   const cite = (ids: string[]) => ids.map((i) => ads.find((a) => a.id === i)).filter((a) => !!a).map((a) => `${a.advertiser}: “${a.headline || a.text.slice(0, 40)}”`);
   const toggle = <T,>(l: T[], x: T) => (l.includes(x) ? l.filter((y) => y !== x) : [...l, x]);

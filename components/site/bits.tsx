@@ -35,6 +35,16 @@ export function Footer() {
 }
 
 export const Faq = ({ items }: { items: readonly (readonly [string, string])[] }) => <div className="faq">{items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>;
-export const Head = ({ title, children }: { title: string; children?: ReactNode }) => <div className="head"><h1>{title}</h1>{children}</div>;
-export const Cta = ({ title = "Send us your brand. Get three ads back.", text = "Your five rivals’ longest-running ads, and three we’d make for you. Free." }: { title?: string; text?: string }) => (
-  <section className="band mist center cta"><h2 data-rise>{title}</h2><p>{text}</p><Link className="btn" href="/contact">Get 3 free ads</Link></section>);
+export const Head = ({ title, children }: { title: string; children?: ReactNode }) => <div className="head"><h1>{title}</h1><div>{children}</div></div>;
+export const Cta = ({ title = "Send us your brand and we’ll make you three ads", text = "You’ll also see the longest-running ads from your five rivals. It’s free." }: { title?: string; text?: string }) => (
+  <section className="cta"><h2>{title}</h2><div><p>{text}</p><Link className="btn" href="/contact">Get 3 free ads</Link></div></section>);
+
+/** Rival ads as strips of film, each as long as the days it stayed live. Scrolling moves the date. */
+const RUNS: [string, number, string][] = [["a12", 21, "Momo stall ad"], ["c8", 63, "Full plate ad"], ["c1", 118, "Nani ad"], ["a5", 41, "Kitchen ad"], ["a10", 9, "Cafe ad"]];
+export const Strips = () => (
+  <figure className="strips" role="img" aria-label="Example: five made-up snack ads by days live. Four were switched off after 9, 21, 41 and 63 days. The nani ad is still running on day 118.">
+    {RUNS.map(([c, n, name]) => <div key={c} className={n === 118 ? "run alive" : "run"} style={css({ "--n": n, ...(c[0] === "c" && { "--tall": 2.7, "--top": -0.04 }) })}>
+      <i style={{ backgroundImage: `repeating-linear-gradient(90deg, var(--wall) 0 3px, #0000 3px calc(var(--h)*.9)), url(/clips/${c}.webp)` }} />
+      <p><b>{name}</b><span className="on" /><span className="ended">Switched off, day {n}</span></p></div>)}
+    <figcaption>Five made-up snack ads. A longer strip means more days live. An ad that loses money rarely lasts this long.</figcaption>
+  </figure>);

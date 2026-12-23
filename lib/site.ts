@@ -8,7 +8,7 @@ export const ERAS = [
 
 export const PLANS = [
   { name: "Brand", price: "₹4,999", per: "a month + GST", who: "One brand running its own ads.", cta: "Start with Brand", list: ["1 brand", "60 finished clips and image ads a month", "5 rivals to study", "Ad X-ray on every rival ad you add", "Every template, plus the ones you teach it", "Claim and copycat checks"] },
-  { name: "Agency", price: "₹12,499", per: "a month + GST", who: "Small agencies and brand houses.", cta: "Start with Agency", hot: true, list: ["5 brands", "300 finished clips and image ads a month", "5 rivals for each brand", "Everything in Brand", "A separate workspace per client", "Client approval links (coming next)"] },
+  { name: "Agency", price: "₹12,499", per: "a month + GST", who: "Small agencies and brand houses.", cta: "Start with Agency", list: ["5 brands", "300 finished clips and image ads a month", "5 rivals for each brand", "Everything in Brand", "A separate workspace per client", "Client approval links (coming next)"] },
   { name: "Done for you", price: "₹39,999", per: "a month + GST", who: "Teams who want ads, not another tool.", cta: "Talk to us", list: ["20 finished ads a month", "We study your rivals and write the brief", "A native speaker checks every line", "Files named and ready to upload", "One call a month to plan the next set"] },
 ];
 

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/anek-latin/wdth.css";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/anek-devanagari";
 import "@fontsource-variable/anek-tamil";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Fatafad", locale: "en_IN", type: "website", images: ["/og.png"] },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#d3e2dc" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

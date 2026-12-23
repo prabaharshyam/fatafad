@@ -35,18 +35,10 @@ export function Motion() {
       if (moving) kick();
     };
     const kick = () => { if (!frame) frame = requestAnimationFrame(tick); };
-    const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }, { rootMargin: "0px 0px -8% 0px" });
-    document.querySelectorAll("[data-rise]").forEach((e) => seen.observe(e));
     const size = new ResizeObserver(measure); size.observe(document.body);
-    const tilt = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const t = (e.target as Element).closest?.<HTMLElement>("[data-tilt]"); if (!t) return;
-      const r = t.getBoundingClientRect();
-      t.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); t.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-    };
-    addEventListener("scroll", kick, { passive: true }); addEventListener("resize", measure); addEventListener("pointermove", tilt, { passive: true });
+    addEventListener("scroll", kick, { passive: true }); addEventListener("resize", measure);
     measure();
-    return () => { cancelAnimationFrame(frame); seen.disconnect(); size.disconnect(); removeEventListener("scroll", kick); removeEventListener("resize", measure); removeEventListener("pointermove", tilt); };
+    return () => { cancelAnimationFrame(frame); size.disconnect(); removeEventListener("scroll", kick); removeEventListener("resize", measure); };
   }, [path]);
   return null;
 }

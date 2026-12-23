@@ -1,4 +1,5 @@
 "use client";
+import { Empty } from "@/components/empty";
 import { useState } from "react";
 import type { Step, Update } from "./workspace";
 import { Kept } from "./clips";
@@ -22,7 +23,8 @@ export function Ship({ project, update, go }: { project: Project; update: Update
   const [done, setDone] = useState<{ ads: number; link: string } | null>(null);
   const run = async (label: string, fn: () => Promise<void>) => { setBusy(label); setError(""); try { await fn(); } catch (e) { setError(message(e)); } finally { setBusy(""); } };
   const clips = project.clips?.some((c) => c.state === "kept");
-  if (!list.length) return <div className="page wide-page"><h2>Download</h2>{clips ? <Kept project={project} update={update} /> : <><p className="lead">Keep a clip or approve an image ad first. Only those leave this app.</p><div className="row"><button className="primary" onClick={() => go("Video clips")}>Go to video clips</button><button className="ghost" onClick={() => go("Studio")}>Go to the image studio</button></div></>}</div>;
+  if (!list.length && !clips) return <Empty title="Download" text="Keep a clip or approve an image ad, and its files will be waiting here." note="What a download looks like" rows={[["Clips", "Vertical MP4, or a GIF for WhatsApp"], ["Image ads", "Four sizes, named by idea and language"], ["Words", "Captions and headlines in one sheet"]]}><button className="primary" onClick={() => go("Video clips")}>Go to video clips</button><button className="ghost" onClick={() => go("Studio")}>Go to the image studio</button></Empty>;
+  if (!list.length) return <div className="page wide-page"><h2>Download</h2><Kept project={project} update={update} /></div>;
 
   return (
     <div className="page">

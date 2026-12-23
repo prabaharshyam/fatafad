@@ -1,4 +1,5 @@
 "use client";
+import { Empty } from "@/components/empty";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Step, Update } from "./workspace";
 import { checkCopy, visibleLength } from "@/lib/checks";
@@ -35,7 +36,7 @@ export function Studio({ project, update, go }: { project: Project; update: Upda
   const [openId, setOpenId] = useState("");
   const open = creatives.find((c) => c.id === openId) ?? creatives[0];
   const flags = useMemo(() => (open ? checkCopy(open.copy, ads) : []), [open, ads]);
-  if (!open) return <div className="page"><h2>Image studio</h2><p className="lead">Finished ads show up here, ready to edit.</p><button className="primary" onClick={() => go("Brief")}>Go to the brief</button></div>;
+  if (!open) return <Empty title="Image studio" text="Choose ideas in the brief and your finished ads open here. You can change any word before you approve one." note="What we check on every ad" rows={[["Copied lines", "Compared with each rival ad you added"], ["Rival names", "Stopped before you can approve"], ["Claims", "Listed for you to prove"], ["Sizes", "Feed, square, Story and wide"]]}><button className="primary" onClick={() => go("Brief")}>Go to the brief</button></Empty>;
 
   const patch = (x: Partial<Creative>) => update((p) => ({ ...p, creatives: p.creatives.map((c) => (c.id === open.id ? { ...c, ...x } : c)) }));
   // Any edit takes the approval away, so nobody ships words they have not looked at.

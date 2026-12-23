@@ -10,5 +10,5 @@ export async function generateMetadata(p: P): Promise<Metadata> { const t = awai
 export default async function Page(p: P) {
   const t = await find(p);
   return <><Head title={t.title}><p>{t.about}</p></Head><article className="band prose">{t.body.map(([h, ps]) => <section key={h}><h2>{h}</h2>{ps.map((x) => <p key={x}>{x}</p>)}</section>)}</article>
-    <section className="band mist"><h2>Read next</h2><p className="links">{POSTS.filter((x) => x.slug !== t.slug).map((x) => <Link key={x.slug} href={`/guides/${x.slug}`}>{x.title}</Link>)}</p></section><Cta /></>;
+    <section className="band wash"><h2>Read next</h2><p className="links">{POSTS.filter((x) => x.slug !== t.slug).map((x) => <Link key={x.slug} href={`/guides/${x.slug}`}>{x.title}</Link>)}</p></section><Cta /></>;
 }

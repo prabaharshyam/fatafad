@@ -77,7 +77,7 @@ export function Workspace() {
         {project.sample && <p className="sample">Sample project. These brands and ads are made up.</p>}
         {step === "Brand" && <>
           {blank && <section className="intro">
-            <h1>Learn from the ads that last. Make your own.</h1>
+            <h1>Make your first ads</h1>
             <p>Add your brand and a few rival ads. Get short videos, slideshows and image ads in ten Indian languages.</p>
             <button className="ghost" onClick={() => { setProject(sample()); go("Rival ads"); }}>Try it with a sample brand</button>
           </section>}
