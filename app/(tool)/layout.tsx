@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/anek-latin/wdth.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/lora";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/anek-devanagari";
 import "@fontsource-variable/anek-tamil";

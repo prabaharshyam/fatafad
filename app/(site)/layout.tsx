@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/anek-latin/wdth.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/lora";
+import "@fontsource-variable/lora/wght-italic.css";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/anek-devanagari";
 import "@fontsource-variable/anek-tamil";
@@ -9,7 +11,7 @@ import "@fontsource-variable/anek-gujarati";
 import "@fontsource-variable/anek-kannada";
 import "@fontsource-variable/anek-malayalam";
 import "./site.css";
-import "./scenes.css";
+import "./skin.css";
 import { Footer, Header } from "@/components/site/bits";
 import { Motion, motionScript } from "@/components/site/motion";
 import { SITE } from "@/lib/site";
@@ -22,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Fatafad", locale: "en_IN", type: "website", images: ["/og.png"] },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#d3e2dc" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

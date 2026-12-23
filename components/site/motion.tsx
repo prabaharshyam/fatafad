@@ -19,6 +19,7 @@ export function Motion() {
       frame = 0;
       let moving = false;
       const vh = innerHeight, y = scrollY;
+      root.classList.toggle("moved", y > 40);
       for (const s of scenes) {
         const goal = s.view ? clamp((y + vh - s.top) / (s.h + vh)) : clamp((y - s.top) / Math.max(1, s.h - vh));
         const near = y + vh * 1.5 > s.top && y < s.top + s.h + vh * 0.5;
@@ -53,4 +54,9 @@ export function MotionSwitch() {
     try { localStorage.setItem("motion", on ? "off" : "on"); } catch {}
     location.reload();
   }}>Turn animation on or off</button>;
+}
+
+/** The outlined name in the footer. Colour follows the pointer along the letters. */
+export function Wordmark() {
+  return <div className="wordmark" aria-hidden onPointerMove={(e) => { const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", `${e.clientX - b.left}px`); e.currentTarget.style.setProperty("--y", `${e.clientY - b.top}px`); }}><span>Fatafad</span><span>Fatafad</span></div>;
 }

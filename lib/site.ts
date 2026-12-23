@@ -12,15 +12,6 @@ export const PLANS = [
   { name: "Done for you", price: "₹39,999", per: "a month + GST", who: "Teams who want ads, not another tool.", cta: "Talk to us", list: ["20 finished ads a month", "We study your rivals and write the brief", "A native speaker checks every line", "Files named and ready to upload", "One call a month to plan the next set"] },
 ];
 
-export const FAQ: [string, string][] = [
-  ["Do you copy my rivals’ ads?", "No. We learn why an ad lasted: its hook, its offer, the order it says things. Then we write a new one from your own facts. Every ad is checked for shared wording and rival names before you can approve it."],
-  ["How do you know an ad is winning?", "Nobody outside the brand knows for certain. Ad libraries in India don’t show spend, clicks or sales for ordinary ads. We use what is public: how many days an ad has run, how many copies are live, and whether it is still running. Brands rarely keep paying for ads that lose money, so it’s a strong clue. It isn’t proof."],
-  ["Where do the rival ads come from?", "From Meta’s Ad Library and Google’s Ads Transparency Center, which anyone can open. You add screenshots and we read the text, dates and number of copies. Google ads can also be looked up by brand name where that is switched on."],
-  ["Which languages can you make ads in?", "Hindi, Hinglish, Marathi, Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati and English. Ads are written fresh in each language, with an English version beside them so you know what you’re approving. In the Done for you plan, a native speaker checks every line."],
-  ["Do you publish to my Meta account?", "Today you download a folder with every size, caption and headline, and upload it yourself. Direct launch to Meta, always after your approval, is being built."],
-  ["Do you make video?", "Yes, short ones. Each clip runs 5 to 10 seconds, is made from a template and downloads as a vertical video or a GIF. The people in them are made with AI and every clip says so. There’s no sound or talking yet, so add a track when you post."],
-  ["Is this right for a very small shop?", "Probably not yet. Fatafad pays off when you already spend on Meta or Google each month and need new ads every week. If you’re starting out, use the free tools first."],
-];
 
 export const NAV = [["/how-it-works", "How it works"], ["/templates", "Templates"], ["/formats", "Ad formats"], ["/tools", "Free tools"], ["/pricing", "Pricing"], ["/agencies", "Agencies"]] as const;
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fatafad.com";

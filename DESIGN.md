@@ -1,30 +1,12 @@
 # Fatafad design
 
-**Product.** Shows Indian brands which rival ads have run longest, takes them apart, and writes new ones in ten languages.
-**Character.** Plain-spoken, observant, a little dry.
-**World.** The Indian street: limewashed walls, hoardings, phone photos.
-**Signature.** A strip of film as long as the days an ad stayed live. Use it only where days are being shown.
+The site follows the layout, colour, spacing and motion of the best current ad-tool sites. The words, pictures, code and example ads are our own. Never add another company's text, images, customer logos or reviews.
 
-## Colour
-| Name | Value | Use |
-|---|---|---|
-| Wall | `#d3e2dc` | Page openings, header, app sidebar |
-| Wash | `#ebf1ee` | Alternate sections, quiet panels |
-| Deep | `#0f3a32` | Closing section and footer |
-| Ink | `#14201d` | Text, main buttons |
-| Soft | `#4b5b56` | Secondary text |
-| Fire | `#f23c13` | The logo, and "still running". Nothing else |
-
-People and products bring the rest of the colour. No gradients behind content.
-
-## Type
-Anek, by Ek Type: one family drawn for Latin and nine Indian scripts. Headlines 600 weight at 86% width. Body 400. Captions inside clips use Hanken Grotesk because they should look like a phone app, not like us.
-
-## Layout
-Left-aligned. Headline on the left, one short paragraph on the right. Lists and ledgers divided by hairlines before cards. Corners: 10px on pictures, 8px on controls. No pills, no floating shadows.
-
-## Motion
-Three scroll scenes, each explaining something: days passing, an ad coming apart, a billboard changing language. Nothing else moves on scroll. Everything is still when a person asks for less motion.
-
-## Words
-Say what it does. Avoid "not X, Y", two-beat slogans, groups of three for rhythm, labels above headings, and full stops on headlines. Invented brands and ads are always labelled as made up.
+- **Type:** Geist for interface text, Hanken Grotesk 500 with tight tracking for headings, Lora 400 for the opening line, page titles, prices and the timeline. Homemade Apple only for handwriting, IBM Plex Mono only for receipts. Anek covers the Indian scripts.
+- **Colour:** white page, ink `#111`, soft text `#585858`, hot red `#ff004d` for one highlight at a time, pink `#f06aa8` for in-scene buttons, black for main buttons, `#141414` footer.
+- **Light:** `public/scene/light.webp` (openings) and `glow.webp` (frames, featured cards) are our own artwork. Nothing else gets a gradient background.
+- **Shape:** pills for buttons, 16px for the main tile button, 18 to 28px for cards and frames, soft violet-grey shadows.
+- **Example ads:** `public/ads`, listed in `lib/ads.ts`. All brands are made up. Prices and claims in them must stay ordinary.
+- **Motion:** `components/site/motion.tsx` writes `--p`, `--s` and `data-step` on `[data-scene]`; CSS does the rest. `html.motion` is missing when someone prefers less motion, so every scene must read well without it.
+- **Homepage scenes:** `components/home/*` with `app/(site)/home.css`. Shared pieces are in `skin.css`, inner pages in `site.css`, the app in `app/(tool)/tool.css`.
+- **Truth:** we have no customers to quote, so there are no reviews, client logos or usage numbers. Features that aren't built are called that.
