@@ -55,8 +55,3 @@ export function MotionSwitch() {
     location.reload();
   }}>Turn animation on or off</button>;
 }
-
-/** The outlined name in the footer. Colour follows the pointer along the letters. */
-export function Wordmark() {
-  return <div className="wordmark" aria-hidden onPointerMove={(e) => { const b = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", `${e.clientX - b.left}px`); e.currentTarget.style.setProperty("--y", `${e.clientY - b.top}px`); }}><span>Fatafad</span><span>Fatafad</span></div>;
-}

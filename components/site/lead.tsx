@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { message, post } from "@/components/util";
 
 export function LeadForm() {
-  const [state, setState] = useState<"" | "busy" | "done">(""), [error, setError] = useState("");
+  const [state, setState] = useState<"" | "busy" | "done">(""), [error, setError] = useState(""), brand = useRef<HTMLInputElement>(null);
+  useEffect(() => { const b = new URLSearchParams(location.search).get("brand"); if (b && brand.current && !brand.current.value) brand.current.value = b.slice(0, 200); }, []);
   if (state === "done") return <div className="lead done" role="status"><h2>Got it.</h2><p>We’ll look at your rivals and get back to you using the contact you gave.</p></div>;
   return (
     <form className="lead" onSubmit={async (e) => {
@@ -13,7 +14,7 @@ export function LeadForm() {
       try { await post("/api/lead", { ...Object.fromEntries(new FormData(e.currentTarget)), plan }); setState("done"); } catch (x) { setError(message(x)); setState(""); }
     }}>
       <label>Your name<input name="name" required maxLength={80} autoComplete="name" /></label>
-      <label>Brand or website<input name="brand" required maxLength={200} /></label>
+      <label>Brand or website<input ref={brand} name="brand" required maxLength={200} /></label>
       <label>Phone, WhatsApp or email<input name="contact" required minLength={5} maxLength={120} /></label>
       <div className="two">
         <label>You are<select name="kind"><option>A brand</option><option>An agency</option><option>A freelancer</option><option>Something else</option></select></label>

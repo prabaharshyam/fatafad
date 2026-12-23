@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/geist";
-import "@fontsource-variable/lora";
-import "@fontsource-variable/lora/wght-italic.css";
+import "@fontsource-variable/mona-sans/wdth.css";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/anek-devanagari";
 import "@fontsource-variable/anek-tamil";
@@ -16,15 +14,15 @@ import { Footer, Header } from "@/components/site/bits";
 import { Motion, motionScript } from "@/components/site/motion";
 import { SITE } from "@/lib/site";
 
-const description = "Learn from the ads your rivals keep running, then make short clips and image ads for your brand in ten Indian languages.";
+const description = "Learn from the ads your rivals keep running, then make short clips and image ads for your brand in ten languages.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "Fatafad: better ads for Indian brands", template: "%s | Fatafad" },
+  title: { default: "Fatafad: make ads that last", template: "%s | Fatafad" },
   description,
   openGraph: { siteName: "Fatafad", locale: "en_IN", type: "website", images: ["/og.png"] },
   twitter: { card: "summary_large_image" },
 };
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#e9eaec" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,6 +1,6 @@
 export const ERAS = [
-  { when: "Painted walls", img: "e1", title: "One wall, one village", text: "A brand’s name went up in paint and stayed for years. The whole job was being seen.", won: "Being there" },
-  { when: "Doordarshan", img: "e2", title: "Everyone watched the same thing", text: "One channel, one evening, one family around the set. A good jingle could reach the whole country.", won: "The jingle" },
+  { when: "Painted walls", img: "e1", title: "One wall, one town", text: "A brand’s name went up in paint and stayed for years. The whole job was being seen.", won: "Being there" },
+  { when: "One channel", img: "e2", title: "Everyone watched the same thing", text: "One evening, one family around the set. A good jingle could reach the whole country.", won: "The jingle" },
   { when: "Cable", img: "e3", title: "A hundred channels", text: "More languages, more shows, more slots to buy. Big budgets repeated one film until you knew it by heart.", won: "The budget" },
   { when: "The feed", img: "e4", title: "Everyone sees something different", text: "Small brands could finally reach buyers directly. Targeting did the clever work and one good ad could last for months.", won: "The targeting" },
   { when: "Now", img: "e5", title: "The ad does the targeting", text: "The platforms find the audience. What you give them to show is the part you control, and it wears out fast. You need more ideas, in more languages, every week.", won: "Fresh, good ads" },

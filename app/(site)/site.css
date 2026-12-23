@@ -1,6 +1,6 @@
-:root { --ink:#111; --soft:#585858; --wall:#f6f5f4; --wash:#f8f7f6; --deep:#141414; --line:#1111111a; --fire:#ff004d; --pink:#f06aa8; --round:20px; --pad:max(20px,6.94vw); --out:cubic-bezier(.23,1,.32,1); color-scheme:light;
+:root { --ink:#131416; --soft:#55585e; --wall:#e9eaec; --wash:#f1f2f3; --deep:#131416; --line:#1314161f; --fire:#db330c; --hot:#f23c13; --round:12px; --pad:max(20px,4.6vw); --out:cubic-bezier(.23,1,.32,1); color-scheme:light;
   --indic:"Anek Devanagari Variable","Anek Tamil Variable","Anek Bangla Variable","Anek Telugu Variable","Anek Gujarati Variable","Anek Kannada Variable","Anek Malayalam Variable",system-ui,sans-serif;
-  --f:"Geist Variable","Hanken Grotesk Variable",var(--indic); --g:"Hanken Grotesk Variable",var(--indic); --serif:"Lora Variable",Georgia,var(--indic); }
+  --f:"Mona Sans Variable",var(--indic); --studio:radial-gradient(90% 70% at 62% 30%,#fff 0,#f2f3f4 38%,#e2e4e7 78%,#d6d9dd 100%); }
 * { box-sizing:border-box; min-width:0; }
 html { scroll-padding-top:90px; -webkit-text-size-adjust:100%; }
 body { margin:0; font:400 18px/1.5 var(--f); color:var(--ink); background:#fff; overflow-x:clip; } ::selection { background:var(--deep); color:#fff; }

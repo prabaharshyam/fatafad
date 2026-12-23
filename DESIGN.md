@@ -1,12 +1,13 @@
 # Fatafad design
 
-The site follows the layout, colour, spacing and motion of the best current ad-tool sites. The words, pictures, code and example ads are our own. Never add another company's text, images, customer logos or reviews.
+**The idea:** follow one ad. Most ads stop within weeks, a few last. The homepage takes a lasting ad apart, rebuilds it for another brand, watches sixty ads drop to four, and ends on a blank one with the visitor's name on it.
 
-- **Type:** Geist for interface text, Hanken Grotesk 500 with tight tracking for headings, Lora 400 for the opening line, page titles, prices and the timeline. Homemade Apple only for handwriting, IBM Plex Mono only for receipts. Anek covers the Indian scripts.
-- **Colour:** white page, ink `#111`, soft text `#585858`, hot red `#ff004d` for one highlight at a time, pink `#f06aa8` for in-scene buttons, black for main buttons, `#141414` footer.
-- **Light:** `public/scene/light.webp` (openings) and `glow.webp` (frames, featured cards) are our own artwork. Nothing else gets a gradient background.
-- **Shape:** pills for buttons, 16px for the main tile button, 18 to 28px for cards and frames, soft violet-grey shadows.
-- **Example ads:** `public/ads`, listed in `lib/ads.ts`. All brands are made up. Prices and claims in them must stay ordinary.
+- **Look:** a photo studio. Cool grey backdrop (`--studio`), white, ink `#131416`, real shadows, and one orange from the logo (`#db330c` where text sits on it, `#f23c13` for marks). Colour comes from the ads. No glass, no pastel gradients, no pink.
+- **Type:** Mona Sans for everything, wide (108 to 115%) and tight for headings. Anek covers the Indian scripts.
+- **Shape:** ads are prints, so 4px corners. Buttons 9 to 10px. Panels 12 to 14px.
+- **Tone:** plain international English. A small Indian touch is enough: some faces, one or two scripts, prices in ₹, the meaning of the name.
+- **Example ads:** `public/ads`, listed in `lib/ads.ts`. All brands are made up. Prices and claims must stay ordinary.
 - **Motion:** `components/site/motion.tsx` writes `--p`, `--s` and `data-step` on `[data-scene]`; CSS does the rest. `html.motion` is missing when someone prefers less motion, so every scene must read well without it.
-- **Homepage scenes:** `components/home/*` with `app/(site)/home.css`. Shared pieces are in `skin.css`, inner pages in `site.css`, the app in `app/(tool)/tool.css`.
-- **Truth:** we have no customers to quote, so there are no reviews, client logos or usage numbers. Features that aren't built are called that.
+- **Files:** scenes in `components/home/*` with `app/(site)/home.css`. Shared pieces in `skin.css`, inner pages in `site.css`, the app in `app/(tool)/tool.css`.
+- **Truth:** no customers to quote yet, so no reviews, client logos or usage numbers. Features that aren't built are called that. Example data is labelled.
+- Never use another company's text, images, customer logos or page layouts.

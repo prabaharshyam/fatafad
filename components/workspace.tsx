@@ -78,7 +78,7 @@ export function Workspace() {
         {step === "Brand" && <>
           {blank && <section className="intro">
             <h1>Make your first ads</h1>
-            <p>Add your brand and a few rival ads. Get short videos, slideshows and image ads in ten Indian languages.</p>
+            <p>Add your brand and a few rival ads. Get short videos, slideshows and image ads in ten languages.</p>
             <button className="ghost" onClick={() => { setProject(sample()); go("Rival ads"); }}>Try it with a sample brand</button>
           </section>}
           <BrandForm project={project} update={update} next={() => go("Rival ads")} />
