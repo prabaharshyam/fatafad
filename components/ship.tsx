@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import type { Step } from "./workspace";
+import type { Step, Update } from "./workspace";
+import { Kept } from "./clips";
 import { buildZip } from "@/lib/export";
 import { toJpeg } from "@/lib/render";
 import type { Project } from "@/lib/types";
@@ -10,7 +11,7 @@ import { message, post } from "./util";
 type Named = { id: string; name: string; currency?: string };
 const asData = (b: Blob) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result as string); r.onerror = () => no(new Error("Could not read the picture.")); r.readAsDataURL(b); });
 
-export function Ship({ project, go }: { project: Project; go: (s: Step) => void }) {
+export function Ship({ project, update, go }: { project: Project; update: Update; go: (s: Step) => void }) {
   const { brand } = project;
   const list = project.creatives.filter((c) => c.approved);
   const [busy, setBusy] = useState("");
@@ -20,11 +21,12 @@ export function Ship({ project, go }: { project: Project; go: (s: Step) => void 
   const [form, setForm] = useState({ account: "", page: "", pixel: "", budget: "500" });
   const [done, setDone] = useState<{ ads: number; link: string } | null>(null);
   const run = async (label: string, fn: () => Promise<void>) => { setBusy(label); setError(""); try { await fn(); } catch (e) { setError(message(e)); } finally { setBusy(""); } };
-  if (!list.length) return <div className="page"><h2>Ship</h2><p className="lead">Approve an ad in the studio first. Only approved ads leave this app.</p><button className="primary" onClick={() => go("Studio")}>Go to the studio</button></div>;
+  const clips = project.clips?.some((c) => c.state === "kept");
+  if (!list.length) return <div className="page wide-page"><h2>Download</h2>{clips ? <Kept project={project} update={update} /> : <><p className="lead">Keep a clip or approve an image ad first. Only those leave this app.</p><div className="row"><button className="primary" onClick={() => go("Video clips")}>Go to video clips</button><button className="ghost" onClick={() => go("Studio")}>Go to the image studio</button></div></>}</div>;
 
   return (
     <div className="page">
-      <h2>Ship {list.length} approved ad{list.length > 1 ? "s" : ""}</h2>
+      <h2>Download {list.length} approved image ad{list.length > 1 ? "s" : ""}</h2>
       <div className="shiplist">{list.map((c) => <figure key={c.id}><Preview c={c} brand={brand} size="square" /><figcaption>{c.title}, {c.lang}</figcaption></figure>)}</div>
       {error && <p className="error" role="alert">{error}</p>}
       {busy && <p className="busy" role="status">{busy}</p>}
@@ -68,6 +70,7 @@ export function Ship({ project, go }: { project: Project; go: (s: Step) => void 
             <button className="primary" disabled={!!busy || list.length > 20 || !/^https:\/\//.test(brand.url)}>Create paused campaign</button>
             {list.length > 20 && <p className="error">Send up to 20 ads at a time.</p>}</form>}
       </section>
+      <Kept project={project} update={update} />
       <p className="muted">These pictures are AI-made. India’s IT Rules require platforms to label realistic AI images, so answer “yes” if Meta or Google asks.</p>
     </div>
   );

@@ -1,64 +1,34 @@
 "use client";
-import Image from "next/image";
-import { useRef, useState } from "react";
-import { FORMATS } from "@/lib/formats";
-import { ADS, PAIRS, type Demo } from "@/lib/site";
+import { useState } from "react";
+import { ClipView } from "@/components/clip";
+import { byId, CLIP_KINDS, TEMPLATES, type Template } from "@/lib/templates";
 import { deliveredRoas } from "@/lib/tools";
 
 const vars = (o: Record<string, string | number>) => o as React.CSSProperties;
 
-/** Rival ad in, scorecard, better version out. Approving fills the pack. */
-export function Better() {
-  const [n, setN] = useState(0), [turned, setTurned] = useState(false), [pack, setPack] = useState<number[]>([]);
-  const p = PAIRS[n], done = pack.length === PAIRS.length;
-  const next = () => { setTurned(false); setN((n + 1) % PAIRS.length); };
-  const rows: [string, string, number?][] = [["Type", p.kind], ["Hook", p.hook, p.hookMark], ["Offer", p.offer, p.offerMark], ["Asks people to", p.cta], ["Claim risk", p.risk]];
-  return (
-    <div className="better">
-      <div className="picks" role="group" aria-label="Choose a rival ad">{PAIRS.map((x, i) => (
-        <button key={x.rival.line} aria-pressed={i === n} onClick={() => { setN(i); setTurned(false); }}><b>{x.rival.brand}</b><span>{x.days} days, {x.copies} copies</span></button>))}
-        <div className="pack"><b>{done ? "Pack ready" : "Your pack"}</b><div>{PAIRS.map((x, i) => <i key={x.ours} className={pack.includes(i) ? "on" : ""}>{pack.includes(i) && <Image src={x.ours} alt="" width={64} height={80} />}</i>)}</div>
-          <small>{done ? "In the app, you’d download every size and caption now." : `${pack.length} of ${PAIRS.length} approved`}</small></div>
-      </div>
-      <div className="flip" data-tilt><div className={turned ? "flip-in turned" : "flip-in"}>
-        <div className="face rival" aria-hidden={turned} style={vars({ background: p.rival.bg, color: p.rival.fg })}><small>Rival ad</small><b>{p.rival.brand}</b><p>{p.rival.line}</p><span>{p.rival.cta}</span></div>
-        <div className="face ours" aria-hidden={!turned}><Image src={p.ours} alt={p.alt} fill sizes="400px" /></div>
-      </div></div>
-      <div className="card-side" aria-live="polite">
-        {!turned ? <>
-          <h3>Why it lasted</h3>
-          <dl>{rows.map(([k, v, m]) => <div key={k}><dt>{k}</dt><dd>{v}{m != null && <i className="mark" style={vars({ "--m": m })}><u /><em>{m}/10</em></i>}</dd></div>)}
-            <div><dt>Staying power</dt><dd className="big">{p.power}</dd></div></dl>
-          <button className="btn" onClick={() => setTurned(true)}>Make a better one</button>
-        </> : <>
-          <h3>What we did with it</h3>
-          <dl><div><dt>Kept</dt><dd>{p.keep}</dd></div><div><dt>Changed</dt><dd>{p.change}</dd></div><div><dt>Checked</dt><dd>No shared wording. No rival name. Claims listed for you to prove.</dd></div></dl>
-          <div className="row"><button className="btn" onClick={() => { setPack((l) => (l.includes(n) ? l : [...l, n])); next(); }}>Approve</button><button className="btn line" onClick={next}>Not this one</button></div>
-        </>}
-      </div>
-    </div>
-  );
-}
+const DECK = ["chai-laugh", "uncle-discipline", "nani-knows", "aunty-approves", "eleven-pm", "mummy-order"].map(byId);
 
-export function Wheel() {
-  const [at, setAt] = useState(3);
-  const from = useRef<{ x: number; at: number } | null>(null);
-  const go = (n: number) => setAt(Math.max(0, Math.min(ADS.length - 1, n)));
-  const ad: Demo = ADS[at], f = FORMATS.find((x) => x.name === ad.format)!;
+/** Another template of the same kind, to show the structure without the brand. */
+const twin = (t: Template) => TEMPLATES.find((x) => x.kind === t.kind && x.id !== t.id && !DECK.includes(x)) ?? t;
+
+/** The app's swipe deck, with the built-in examples. */
+export function KeepOrSkip() {
+  const [n, setN] = useState(0), [kept, setKept] = useState<string[]>([]), [out, setOut] = useState<"" | "kept" | "skipped">("");
+  const t = DECK[n % DECK.length], done = n >= DECK.length;
+  const go = (keep: boolean) => {
+    if (out) return;
+    setOut(keep ? "kept" : "skipped");
+    setTimeout(() => { if (keep) setKept((l) => [...l, t.id]); setN((x) => x + 1); setOut(""); }, document.documentElement.classList.contains("motion") ? 280 : 0);
+  };
   return (
-    <div className="wheel">
-      <div className="wheel-stage" role="group" aria-roledescription="carousel" aria-label="Ad formats" tabIndex={0}
-        onKeyDown={(e) => { if (e.key === "ArrowRight") go(at + 1); if (e.key === "ArrowLeft") go(at - 1); }}
-        onPointerDown={(e) => { from.current = { x: e.clientX, at }; }} onPointerMove={(e) => { if (from.current && e.buttons) go(from.current.at - Math.round((e.clientX - from.current.x) / 110)); }}
-        onPointerUp={() => { from.current = null; }} onPointerCancel={() => { from.current = null; }}>
-        {ADS.map((a, i) => { const d = i - at, s = Math.sign(d); return (
-          <button key={a.brand} tabIndex={-1} aria-hidden={d !== 0} className="slide" onClick={(e) => { if (e.detail === 0 || !from.current) go(i); }}
-            style={vars({ transform: `translate(-50%, 0) translateX(calc(${s} * var(--gap) + ${d} * var(--step))) translateZ(${d ? -180 - Math.abs(d) * 50 : 0}px) rotateY(${-s * 58}deg)`, zIndex: 50 - Math.abs(d), background: a.bg, color: a.fg })}>
-            <Image src={`/p/${a.img}.webp`} alt="" fill sizes="320px" draggable={false} /><span className="cap"><b>{a.brand}</b><strong lang={a.code}>{a.line}</strong><em>{a.cta}</em></span></button>); })}
-      </div>
-      <div className="wheel-info"><button className="arrow" aria-label="Previous format" disabled={!at} onClick={() => go(at - 1)}>←</button>
-        <div aria-live="polite"><h3>{f.name}</h3><p>{f.idea}</p><small>{ad.what}, in {ad.lang}{ad.en && `: “${ad.en}”`}</small></div>
-        <button className="arrow" aria-label="Next format" disabled={at === ADS.length - 1} onClick={() => go(at + 1)}>→</button></div>
+    <div className="pick">
+      <div className="pick-from"><small>Same structure, another brand</small><div className="phone"><ClipView d={twin(t)} small still label="Another clip with the same structure" /></div><small>{CLIP_KINDS[t.kind].name}</small></div>
+      <div><div className="pick-stack"><i /><i /><div key={n} className={`phone ${out}`}><ClipView d={t} label={`Example clip: ${t.lines.join(" ")}`} /></div></div>
+        <div className="verbs"><button className="round" aria-label="Skip" disabled={done} onClick={() => go(false)}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+          <button className="round yes" aria-label="Keep" disabled={done} onClick={() => go(true)}><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></button></div></div>
+      <div className="pick-why" aria-live="polite">{done ? <><h3>{kept.length ? `You kept ${kept.length} of ${DECK.length}.` : "You kept none. Tough crowd."}</h3><p>In the app, that choice decides which templates come up next.</p><button className="btn small" onClick={() => { setN(0); setKept([]); }}>Start again</button></>
+        : <><small>Why this clip?</small><h3>{t.name}</h3><p>{t.why}</p></>}
+        <div className="tray" aria-label={`${kept.length} kept`}>{kept.map((k) => <div key={k} className="phone"><ClipView d={byId(k)} small still label={byId(k).name} /></div>)}</div></div>
     </div>
   );
 }

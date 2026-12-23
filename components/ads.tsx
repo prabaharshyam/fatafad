@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Step, Update } from "./workspace";
+import { due, mergeAds } from "@/lib/learn";
 import { daysRun, stayingPower, verdict } from "@/lib/score";
 import type { Ad, Brief, Project, Xray } from "@/lib/types";
 import { brandFacts, message, post, readImage } from "./util";
@@ -18,7 +19,11 @@ export function Ads({ project, update, go }: { project: Project; update: Update;
   const [now] = useState(() => Date.now());
   useEffect(() => { fetch("/api/google-ads").then((r) => r.json()).then((d) => setGoogle(!!d.ready), () => {}); }, []);
 
-  const add = (list: Ad[]) => update((p) => ({ ...p, ads: [...list.filter((a) => !p.ads.some((b) => b.id === a.id)), ...p.ads] }));
+  const add = (list: Ad[]) => update((p) => ({ ...p, ads: mergeAds(p.ads, list).ads }));
+  const rivals = project.rivals ?? [];
+  const keep = (name: string) => { if (name && !rivals.some((r) => r.name.toLowerCase() === name.toLowerCase())) update((p) => ({ ...p, rivals: [...(p.rivals ?? []), { name }].slice(0, 25) })); setRival(""); };
+  const checked = (name: string) => update((p) => ({ ...p, rivals: p.rivals?.map((r) => (r.name === name ? { ...r, meta: new Date().toISOString() } : r)) }));
+  const ago = (d?: string) => { if (!d) return "Not checked yet"; const n = Math.floor((now - Date.parse(d)) / 86400_000); return n < 1 ? "Checked today" : `Checked ${n} day${n > 1 ? "s" : ""} ago`; };
   const patch = (id: string, x: Partial<Ad>) => update((p) => ({ ...p, ads: p.ads.map((a) => (a.id === id ? { ...a, ...x } : a)) }));
   const run = async (label: string, fn: () => Promise<void>) => { setBusy(label); setError(""); try { await fn(); } catch (e) { setError(message(e)); } finally { setBusy(""); } };
 
@@ -39,6 +44,13 @@ export function Ads({ project, update, go }: { project: Project; update: Update;
     }
     if (problems.length) throw new Error(problems.join(" "));
   });
+
+  // Paste a screenshot straight from the clipboard, so checking five rivals doesn't mean saving files.
+  const paste = useRef(screenshots); useEffect(() => { paste.current = screenshots; });
+  useEffect(() => {
+    const on = (e: ClipboardEvent) => { const f = [...(e.clipboardData?.files ?? [])].filter((x) => /^image\/(png|jpeg|webp)$/.test(x.type)); if (f.length) { e.preventDefault(); paste.current(f); } };
+    addEventListener("paste", on); return () => removeEventListener("paste", on);
+  }, []);
 
   const readPicked = (list: Ad[]) => run("Reading Google ads…", async () => {
     let failed = 0;
@@ -71,9 +83,13 @@ export function Ads({ project, update, go }: { project: Project; update: Update;
       <p className="lead">Brands stop paying for ads that lose money, so an ad that keeps running is a good sign. Ad libraries don’t publish spend, clicks or ROAS for commercial ads in India, so days running is the best public signal.</p>
 
       <section className="collect">
+        {rivals.length > 0 && <div className="round-up"><h3>Your weekly check</h3><ul>{rivals.map((r) => <li key={r.name}><b>{r.name}</b><small className={due(r.meta, now) ? "due" : ""}>{ago(r.meta)}</small>
+          <a className="ghost" href={libraryUrl(r.name)} target="_blank" rel="noreferrer" onClick={() => checked(r.name)}>Open on Meta</a><button className="link" aria-label={`Stop checking ${r.name}`} onClick={() => update((p) => ({ ...p, rivals: p.rivals?.filter((x) => x.name !== r.name) }))}>Remove</button></li>)}</ul>
+          <p>{google ? "Google ads are looked up by themselves once a week. " : ""}For Meta, open each rival, take screenshots and paste them here. Ads you’ve added before get new dates, and new ones that have lasted become templates.</p></div>}
         <label><b>Rival brand</b>
           <input value={rival} onChange={(e) => setRival(e.target.value)} placeholder="Brand name or website" /></label>
         <div className="row">
+          <button className="ghost" disabled={rival.trim().length < 2} onClick={() => keep(rival.trim())}>Check every week</button>
           <a className="ghost" href={libraryUrl(rival || brand.name)} target="_blank" rel="noreferrer">Open Meta Ad Library</a>
           {google ? <button className="ghost" disabled={!!busy || rival.trim().length < 2} onClick={() => run("Looking up Google ads…", async () => {
             const { ads: found } = await post<{ ads: Ad[] }>("/api/google-ads", { query: rival.trim() });
@@ -83,7 +99,7 @@ export function Ads({ project, update, go }: { project: Project; update: Update;
           <label className="primary file">Add screenshots
             <input type="file" multiple disabled={!!busy} accept="image/png,image/jpeg,image/webp" onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ""; if (f.length) screenshots(f); }} /></label>
         </div>
-        <small>Take a screenshot of the ads you want, with the “Started running on” line showing. We read the text, dates and number of copies.</small>
+        <small>Take a screenshot of the ads you want, with the “Started running on” line showing. You can also paste them. We read the text, dates and number of copies.</small>
         {busy && <p className="busy" role="status">{busy}</p>}
         {error && <p className="error" role="alert">{error}</p>}
       </section>

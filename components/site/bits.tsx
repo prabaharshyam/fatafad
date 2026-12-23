@@ -1,22 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { Logo } from "@/components/logo";
 import { COMPARES, INDUSTRIES } from "@/lib/pages";
-import { NAV, type Demo } from "@/lib/site";
+import { NAV } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 import { MotionSwitch } from "./motion";
 
 export const css = (o: Record<string, string | number>) => o as CSSProperties;
-
-export function Poster({ ad, eager }: { ad: Demo; eager?: boolean }) {
-  return (
-    <figure className="poster" style={css({ "--bg": ad.bg, "--fg": ad.fg })}>
-      <Image src={`/p/${ad.img}.webp`} alt="" fill sizes="(max-width: 700px) 60vw, 340px" loading={eager ? "eager" : "lazy"} />
-      <figcaption><b>{ad.brand}</b><p lang={ad.code}>{ad.line}</p><span>{ad.cta}</span></figcaption>
-    </figure>
-  );
-}
 
 export function Header() {
   return (
@@ -45,6 +35,6 @@ export function Footer() {
 }
 
 export const Faq = ({ items }: { items: readonly (readonly [string, string])[] }) => <div className="faq">{items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>;
-export const Head = ({ title, children, tone }: { title: string; children?: ReactNode; tone?: string }) => <div className={`head ${tone ?? ""}`}><h1>{title}</h1>{children}</div>;
+export const Head = ({ title, children }: { title: string; children?: ReactNode }) => <div className="head"><h1>{title}</h1>{children}</div>;
 export const Cta = ({ title = "Send us your brand. Get three ads back.", text = "Your five rivals’ longest-running ads, and three we’d make for you. Free." }: { title?: string; text?: string }) => (
-  <section className="band fire cta"><h2 data-rise>{title}</h2><p>{text}</p><Link className="btn dark" href="/contact">Get 3 free ads</Link></section>);
+  <section className="band mist center cta"><h2 data-rise>{title}</h2><p>{text}</p><Link className="btn" href="/contact">Get 3 free ads</Link></section>);

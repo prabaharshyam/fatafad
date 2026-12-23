@@ -1,3 +1,5 @@
+import type { Clip, Template } from "./templates";
+
 export const LANGS = ["English", "Hinglish", "Hindi", "Marathi", "Tamil", "Telugu", "Kannada", "Malayalam", "Bengali", "Gujarati"] as const;
 export type Lang = (typeof LANGS)[number];
 
@@ -39,9 +41,13 @@ export type Creative = {
   id: string; conceptId: string; title: string; lang: Lang; copy: Copy;
   image: string; layout: Layout; approved: boolean;
 };
-export type Project = { brand: Brand; ads: Ad[]; brief?: Brief; creatives: Creative[]; sample?: boolean };
+export type Project = { brand: Brand; ads: Ad[]; brief?: Brief; creatives: Creative[]; sample?: boolean; clips?: Clip[]; learned?: Template[];
+  /** Rivals to look at each week, with when each library was last checked. */
+  rivals?: { name: string; meta?: string; google?: string }[];
+  /** Templates the person forgot, or ads that couldn't be learned. Never learned again by itself. */
+  passed?: string[]; autoLearn?: boolean };
 
 export const EMPTY: Project = {
-  brand: { name: "", product: "", audience: "", offer: "", proof: "", tone: "", url: "", panel: "#1238a8", accent: "#ffc91f" },
+  brand: { name: "", product: "", audience: "", offer: "", proof: "", tone: "", url: "", panel: "#16181b", accent: "#ffffff" },
   ads: [], creatives: [],
 };

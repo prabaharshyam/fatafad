@@ -9,10 +9,9 @@ export const SIZES = {
 export type Size = keyof typeof SIZES;
 
 const SCRIPT: Partial<Record<Lang, string>> = {
-  Tamil: "Baloo Thambi 2", Telugu: "Baloo Tammudu 2", Kannada: "Baloo Tamma 2",
-  Malayalam: "Baloo Chettan 2", Bengali: "Baloo Da 2", Gujarati: "Baloo Bhai 2",
+  Hindi: "Devanagari", Marathi: "Devanagari", Tamil: "Tamil", Telugu: "Telugu", Kannada: "Kannada", Malayalam: "Malayalam", Bengali: "Bangla", Gujarati: "Gujarati",
 };
-const family = (lang: Lang) => `${SCRIPT[lang] ? `"${SCRIPT[lang]}", ` : ""}"Baloo 2", sans-serif`;
+const family = (lang: Lang) => `"Hanken Grotesk Variable"${SCRIPT[lang] ? `, "Anek ${SCRIPT[lang]} Variable"` : ""}, sans-serif`;
 
 /** Black or white, whichever reads better on the colour. */
 export function inkOn(hex: string) {
@@ -77,8 +76,7 @@ function stack(c: CanvasRenderingContext2D, fam: string, blocks: Block[], b: Box
         c.beginPath(); c.roundRect(b.x, y0 + top, Math.max(...lines.map((l) => c.measureText(l).width)) + pad * 2, bh, size * 0.3); c.fill();
       }
       c.fillStyle = k.color;
-      // Baloo sits high in its line, so nudge it down to look centred.
-      lines.forEach((l, i) => c.fillText(l, b.x + pad, y0 + top + (k.pill ? size * 0.35 : 0) + lh * (i + 0.5) + size * 0.06));
+      lines.forEach((l, i) => c.fillText(l, b.x + pad, y0 + top + (k.pill ? size * 0.35 : 0) + lh * (i + 0.5)));
     }
     return;
   }
@@ -141,9 +139,9 @@ export async function draw(canvas: HTMLCanvasElement, o: { size: Size; layout: L
     let tw = c.measureText(o.copy.tag).width;
     if (tw > max) { size *= max / tw; c.font = `800 ${size}px ${fam}`; tw = max; }
     const bw = tw + 48, bh = size + 32, x = tagAt.x - bw;
-    c.fillStyle = "#e4312b"; c.beginPath(); c.roundRect(x, tagAt.y, bw, bh, 10); c.fill();
+    c.fillStyle = "#16181b"; c.beginPath(); c.roundRect(x, tagAt.y, bw, bh, 10); c.fill();
     c.fillStyle = "#fff"; c.textAlign = "left"; c.textBaseline = "middle";
-    c.fillText(o.copy.tag, x + 24, tagAt.y + bh / 2 + size * 0.06);
+    c.fillText(o.copy.tag, x + 24, tagAt.y + bh / 2);
   }
 }
 

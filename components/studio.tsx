@@ -35,7 +35,7 @@ export function Studio({ project, update, go }: { project: Project; update: Upda
   const [openId, setOpenId] = useState("");
   const open = creatives.find((c) => c.id === openId) ?? creatives[0];
   const flags = useMemo(() => (open ? checkCopy(open.copy, ads) : []), [open, ads]);
-  if (!open) return <div className="page"><h2>Studio</h2><p className="lead">Finished ads show up here, ready to edit.</p><button className="primary" onClick={() => go("Brief")}>Go to the brief</button></div>;
+  if (!open) return <div className="page"><h2>Image studio</h2><p className="lead">Finished ads show up here, ready to edit.</p><button className="primary" onClick={() => go("Brief")}>Go to the brief</button></div>;
 
   const patch = (x: Partial<Creative>) => update((p) => ({ ...p, creatives: p.creatives.map((c) => (c.id === open.id ? { ...c, ...x } : c)) }));
   // Any edit takes the approval away, so nobody ships words they have not looked at.
